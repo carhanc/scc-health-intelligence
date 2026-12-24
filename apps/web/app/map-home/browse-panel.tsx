@@ -95,6 +95,14 @@ export function BrowsePanel({
         </ul>
       </details>
 
+      <Link
+        href="/clinics"
+        className="mt-3 flex items-center justify-between gap-3 rounded-[var(--radius-md)] bg-[var(--color-interactive)] px-4 py-3 text-sm font-semibold text-white hover:opacity-90"
+      >
+        Evaluate mobile clinics
+        <span aria-hidden="true">&rarr;</span>
+      </Link>
+
       <div className="mt-5">
         <PlaceSearch onSelect={onSelect} autoFocus={autoFocusSearch} />
       </div>
@@ -136,20 +144,7 @@ export function BrowsePanel({
             Advanced ranking tools
           </Link>
         </div>
-        <div className="mt-5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
-          <h3 className="font-sans text-sm font-semibold text-[var(--color-text-primary)]">Planning mobile clinics?</h3>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-            Choose how many clinics and who they should reach, and see which high-need neighborhoods would still be left out.
-          </p>
-          <Link
-            href="/clinics"
-            className="mt-3 inline-flex items-center rounded-[var(--radius-md)] bg-[var(--color-interactive)] px-4 py-2 text-sm font-medium text-white hover:opacity-90"
-          >
-            Evaluate mobile clinics
-          </Link>
-        </div>
       </section>
-
 
       <div className="mt-8">
         <TrustSignal />
