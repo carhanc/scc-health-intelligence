@@ -33,6 +33,7 @@ from scc_health_pipeline.metrics.registry import (
     load_metric_registry,
     validate_registry_against_warehouse,
 )
+from scc_health_pipeline.optimization.candidate_stops import fetch_candidate_stop_rows
 from scc_health_pipeline.optimization.location_allocation import (
     CandidateSite,
     DemandPoint,
@@ -467,17 +468,12 @@ def main() -> int:  # noqa: PLR0915 -- orchestration script, sequential by desig
     _write_table(conn, "analytics", "correlation_diagnostics", _rows_to_df(correlation_rows))
 
     print("Running location-allocation optimization (mobile-clinic siting scenario)...")
-    stop_rows = conn.execute(
-        f"""
-        SELECT stop_id, stop_name, stop_lat, stop_lon
-        FROM resources.transit_stop_frequency_summary
-        ORDER BY distinct_trips_serving_stop DESC
-        LIMIT {TOP_TRANSIT_STOP_CANDIDATES}
-        """
-    ).fetchall()
+    # Every stop tied with the 50th-busiest is included (see candidate_stops.py),
+    # so the candidate pool does not depend on arbitrary tie order.
+    stop_rows = fetch_candidate_stop_rows(conn, TOP_TRANSIT_STOP_CANDIDATES)
     candidate_sites = [
-        CandidateSite(str(sid), f"{name} (stop {sid})", float(lat), float(lon))
-        for sid, name, lat, lon in stop_rows
+        CandidateSite(sid, f"{name} (stop {sid})", lat, lon)
+        for sid, name, lat, lon, _trips in stop_rows
     ]
 
     population_by_tract = {

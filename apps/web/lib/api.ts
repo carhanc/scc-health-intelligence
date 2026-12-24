@@ -572,6 +572,101 @@ export interface OptimizationScenariosResponse {
   scenarios: OptimizationScenario[];
 }
 
+
+// --- Mobile-clinic planner (DEC-093) ---
+
+export interface PlannerLens {
+  lens_id: string;
+  label: string;
+  description: string;
+  kind: "domain" | "scenario";
+  n_tracts_scored: number;
+  n_tracts_total: number;
+}
+
+export interface PlannerProvenance {
+  planner_version: string;
+  built_at: string;
+  distance_method: string;
+  candidate_source: string;
+  candidate_count: number;
+  high_need_definition: string;
+  population_source: string;
+  random_draws: number;
+  random_seed: number;
+  source_ids: string[];
+  geography: string;
+  unit: string;
+  method: string;
+  quality_note: string;
+}
+
+export interface PlannerOptionsResponse {
+  data_mode: DataMode;
+  lenses: PlannerLens[];
+  site_counts: number[];
+  distances_miles: number[];
+  default_lens: string;
+  default_sites: number;
+  default_miles: number;
+  provenance: PlannerProvenance;
+}
+
+export interface PlannerSite {
+  visit_order: number;
+  site_id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  weekday_trips: number;
+  unique_population_reached: number;
+  unique_high_need_population_reached: number;
+  nearest_place: string | null;
+}
+
+export interface PlannerComparison {
+  random_mean_high_need_reached: number;
+  random_p90_high_need_reached: number;
+  share_of_random_draws_beaten: number;
+  busiest_stops_high_need_reached: number;
+  population_first_high_need_reached: number;
+  population_first_population_reached: number;
+}
+
+export interface PlannerTract {
+  tract_geoid_2020: string;
+  name: string;
+  place: string | null;
+  population: number | null;
+  need_score: number | null;
+  need_rank: number | null;
+  is_high_need: boolean;
+  within_reach: boolean;
+  nearest_site_id: string | null;
+  nearest_site_name: string | null;
+  nearest_site_miles: number | null;
+}
+
+export interface PlannerPlanResponse {
+  data_mode: DataMode;
+  run_id: string;
+  lens: PlannerLens;
+  k_sites: number;
+  distance_miles: number;
+  status: string;
+  population_reached: number;
+  total_population: number;
+  high_need_population_reached: number;
+  total_high_need_population: number;
+  high_need_tracts_reached: number;
+  high_need_tracts_total: number;
+  sites: PlannerSite[];
+  comparison: PlannerComparison;
+  tracts: PlannerTract[];
+  assumptions: string[];
+  provenance: PlannerProvenance;
+}
+
 // --- Phase 7: Utilization ---
 
 // "derived" is a real, distinct backend value (apps/api's advocacy_evidence.py
@@ -1119,6 +1214,11 @@ export const api = {
     ),
   getOptimizationScenarios: () =>
     apiGet<OptimizationScenariosResponse>("/api/v1/access/optimize/scenarios"),
+  getClinicPlannerOptions: () => apiGet<PlannerOptionsResponse>("/api/v1/clinic-planner/options"),
+  getClinicPlannerPlan: (lens: string, sites: number, miles: number) =>
+    apiGet<PlannerPlanResponse>(
+      `/api/v1/clinic-planner/plan?lens=${encodeURIComponent(lens)}&sites=${sites}&miles=${miles}`,
+    ),
 
   // --- Phase 7: Utilization ---
   getCountyTrends: (breakdown = "disposition") =>

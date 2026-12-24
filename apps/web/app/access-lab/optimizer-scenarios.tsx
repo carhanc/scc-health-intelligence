@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Badge, Card, DataModeBadge, ErrorState, LoadingRegion, SkeletonText } from "@scc-health/ui";
@@ -70,6 +71,13 @@ export function OptimizerScenarios() {
         most health-burden-weighted population, not a decided plan, a real deployment, or a guarantee of health
         outcomes. Candidate sites are real VTA transit stops; coverage distance is a straight-line screening
         estimate. <DataModeBadge mode={query.data.data_mode} />
+      </p>
+      <p className="text-sm text-[var(--color-text-secondary)]">
+        Want to choose the number of clinics, the distance, or who to prioritize?{" "}
+        <Link href="/clinics" className="font-medium text-[var(--color-interactive)] hover:underline">
+          Evaluate mobile clinics
+        </Link>
+        .
       </p>
 
       <ul className="space-y-3">

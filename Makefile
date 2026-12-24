@@ -20,6 +20,7 @@ data:
 	uv run --package scc-health-pipeline python -m scc_health_pipeline.run_build_network_graphs
 	uv run --package scc-health-pipeline python -m scc_health_pipeline.run_access_metrics_pipeline
 	uv run --package scc-health-pipeline python -m scc_health_pipeline.run_analytics_pipeline
+	uv run --package scc-health-pipeline python -m scc_health_pipeline.run_clinic_planner_pipeline
 	uv run --package scc-health-pipeline python -m scc_health_pipeline.run_utilization_pipeline
 	uv run --package scc-health-pipeline python -m scc_health_pipeline.run_source_manifest_snapshot
 	@echo "make data: geography spine (Phase 2) + core sources (Phase 3) + analytics/"

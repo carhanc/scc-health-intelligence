@@ -410,6 +410,14 @@ this pass's remaining scope, given the underlying behavior itself is already cor
 
 ---
 
+## RISK-040 — The mobile-clinic planner is a screening-level scenario tool, and its limits must stay visible
+
+**Category:** Methodology / interpretation. **Likelihood:** Certain (these are properties of the model, DEC-093). **Impact:** Medium if the output were read as a siting recommendation or a forecast; Low as a planning aid with the stated limits.
+
+Limits: (1) candidate sites are the busiest existing transit stops, not real or available clinic locations; community centers, libraries and schools are still not in the candidate pool (RISK-022); (2) reach is straight-line distance from each tract's center point, not travel time, and a tract can be partly inside and partly outside the radius; (3) the model returns one best set, and other sets can reach nearly as many people; (4) capacity, hours, staffing, cost and demand are not modeled, so "within reach" is not "served"; (5) "high need" is the top quartile of the chosen lens's score, so it moves with the lens and always contains about a quarter of tracts; (6) every resident is weighted by their neighborhood's need score, so a chosen stop can mainly reach moderate-need residents; (7) at many clinics and long reach the comparison with random placement shrinks because almost any placement covers most of the county.
+
+**Mitigation:** The page states these limits beside the result, shows the comparison with random, busiest-stop and population-first plans, and never uses "served", "improve" or "reduce" language (checked by API and browser tests). Exports carry the same disclaimer. **Residual:** a reader who skips the notes can still over-read a headline number. Any use in a public document should quote the limits, not only the figure.
+
 ## RISK-039 — Several lower-confidence blind-review findings from the product-wide flow simplification pass remain unfixed
 
 **Category:** UX polish / plain-language presentation. **Likelihood:** Confirmed — found by six independent

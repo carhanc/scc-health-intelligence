@@ -122,6 +122,7 @@ def run_maximal_covering_location(
     distance_fn: DistanceFn | None = None,
     distance_method_label: str = "straight_line_screening",
     precomputed_distances: dict[tuple[str, str], float] | None = None,
+    deterministic: bool = False,
 ) -> OptimizationResult:
     """Three layered ways to get coverage distance, in priority order:
 
@@ -139,6 +140,12 @@ def run_maximal_covering_location(
     3. Haversine straight-line screening (DEC-024), the default when
        neither of the above is supplied -- works for any candidate site,
        including hypothetical ones with no precomputed route.
+
+    `deterministic=True` runs the solver single-threaded with a fixed
+    seed so that, when several site sets tie on the objective, the same
+    one is returned on every run. It is opt-in: the default keeps this
+    function's original multi-threaded behavior, which the existing
+    sensitivity scenarios were produced with.
     """
     if precomputed_distances is not None:
         distance_method = "network_distance_precomputed"
@@ -213,6 +220,9 @@ def run_maximal_covering_location(
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_seconds
+    if deterministic:
+        solver.parameters.num_workers = 1
+        solver.parameters.random_seed = 0
     status = solver.Solve(model)
     status_name = solver.StatusName(status)
 
