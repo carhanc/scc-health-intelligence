@@ -34,6 +34,20 @@ test.describe("Evaluate mobile clinics", () => {
     await expect(page.getByRole("link", { name: "See the fixed mobile service scenarios" })).toBeVisible();
   });
 
+  test("an older data service without the planner gets the same plain message, not a raw error", async ({ page }) => {
+    await page.route("**/api/v1/clinic-planner/**", (route) =>
+      route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" },
+        body: JSON.stringify({ detail: "Not Found" }),
+      }),
+    );
+    await page.goto("/clinics");
+    await expect(page.getByText("The planner isn't available in this data release yet")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("Not Found", { exact: true })).toHaveCount(0);
+  });
+
   test.describe("with the planner in the data release", () => {
     test.beforeEach(async ({ request }) => {
       test.skip(!(await plannerAvailable(request)), "Planner tables are not in this data release yet.");

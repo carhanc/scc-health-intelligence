@@ -6,6 +6,15 @@ Legend: **AC-ref** = acceptance-criterion section in `docs/06_ACCEPTANCE_TESTS.m
 
 ---
 
+## Mobile-clinic planner (DEC-093, 2026-12-24)
+
+- [x] Precomputed grid and audit suite. Evidence: `pipelines/tests/test_clinic_planner*.py`; audit suite passed on a copy of release `data-prod-20261021T054317Z`.
+- [x] API routes and `/clinics` page. Evidence: `apps/api/tests/test_clinic_planner_routes.py`, `apps/web/e2e/clinics.spec.ts` (desktop, mobile, axe).
+- [ ] Publish a data release containing the planner tables (needs the owner's go-ahead).
+- [ ] Owner updates the Google Cloud server (code and data); then check `/clinics` on the live site.
+
+---
+
 ## Phase 0 — Discovery, source verification, architecture approval
 
 - [x] Read `CLAUDE.md` and `docs/00`–`09` in order. Evidence: full read-through this session.

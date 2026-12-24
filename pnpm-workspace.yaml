@@ -30,8 +30,11 @@ overrides:
   browserslist: ">=4.28.7"
   source-map-js: ">=1.2.2"
   tinypool: ">=2.1.2"
-  vite: ">=7.3.7"
+  vite: ">=8.3.7"
   zod: ">=4.6.6"
+  "cross-spawn@>=7.0.0 <7.1.1": ">=7.1.1 <8"
+  "ws@>=8.0.0 <8.23.0": ">=8.23.0 <9"
+  "parse5@>=7.0.0 <8.1.1": ">=8.1.1 <9"
 
 auditConfig:
   ignoreGhsas:

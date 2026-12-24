@@ -70,6 +70,11 @@ export function ClinicsClient() {
   });
 
   const selectedLens = opts?.lenses.find((l) => l.lens_id === lensId);
+  // 503: the data release lacks the planner tables. 404: the data service
+  // is still running a version from before the planner existed. Both mean
+  // "not here yet", not a fault the reader can fix.
+  const notYetAvailable =
+    options.error instanceof ApiError && (options.error.status === 503 || options.error.status === 404);
 
   return (
     <div className="mx-auto max-w-[var(--container-max)] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
@@ -93,11 +98,13 @@ export function ClinicsClient() {
       {options.isError && (
         <div className="mt-6 max-w-2xl">
           <ErrorState
-            title={options.error instanceof ApiError && options.error.status === 503 ? "The planner isn't available in this data release yet" : "The planner couldn't load"}
+            title={notYetAvailable ? "The planner isn't available in this data release yet" : "The planner couldn't load"}
             description={
-              options.error instanceof ApiError
-                ? options.error.message
-                : "Couldn't reach the data service. Try again in a moment."
+              notYetAvailable
+                ? "The mobile clinic planner is not in the data this site is currently using. It will appear after the next data update."
+                : options.error instanceof ApiError
+                  ? options.error.message
+                  : "Couldn't reach the data service. Try again in a moment."
             }
             action={{ label: "Try again", onClick: () => void options.refetch() }}
             secondaryAction={{ label: "See the fixed mobile service scenarios", href: "/access-lab?tab=scenarios" }}
