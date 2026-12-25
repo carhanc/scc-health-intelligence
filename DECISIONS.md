@@ -1171,6 +1171,14 @@ time pressure.
 
 **Consequences:** The planner needs a data release that includes the seven `analytics.clinic_planner_*` tables; until then the page shows a plain "not in this data release yet" state. No equity constraint is in the grid (the existing scenarios page still shows one, including its infeasible case). Candidate sites are existing transit stops, not confirmed clinic locations; reach is straight-line from each tract's center point; capacity, hours, staffing and cost are not modeled. The model weights every resident by their neighborhood's need score, so a chosen stop can mainly reach moderate-need residents; the page says this. When a future GTFS refresh changes which stops tie at the cutoff, scenario numbers can shift for that reason alone; the audit compares the planner with the stored scenario on every `make audit`.
 
+## DEC-094: The website carries a copy of the planner's results (2026-12-24)
+
+**Context:** The planner's 360 answers are solved ahead of time (DEC-093), but the live data service runs on a server that is updated by hand and was not yet on code that has the planner.
+
+**Decision:** `scripts/export_clinic_planner_snapshot.py` writes the API's own planner responses to `apps/web/public/clinic-planner/`. The page asks the data service first and uses the copy only when the service answers 404 (older code) or 503 (release without the tables). Any other error is shown as an error. When the copy is used, the page names the data release it came from. The script checks that every stored combination rebuilds exactly to the API response.
+
+**Tradeoff:** About 6.6 MB of generated JSON in the repository (about 730 KB loaded per priority), and the copy does not follow monthly refreshes. Re-run the script if the server stays without the planner after a data refresh. Once the server has the planner, the copy is unused and can be removed.
+
 ---
 
 *New decisions are appended here as they are made in each subsequent phase, never inserted out of order.*
