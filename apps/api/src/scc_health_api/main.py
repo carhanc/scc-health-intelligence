@@ -17,6 +17,7 @@ from scc_health_api.middleware import security_headers_middleware
 from scc_health_api.routes.access import router as access_router
 from scc_health_api.routes.advocate import router as advocate_router
 from scc_health_api.routes.analytics import router as analytics_router
+from scc_health_api.routes.clinic_planner import router as clinic_planner_router
 from scc_health_api.routes.copilot import router as copilot_router
 from scc_health_api.routes.documents import router as documents_router
 from scc_health_api.routes.geography import router as geography_router
@@ -99,6 +100,7 @@ app.include_router(geography_router)
 app.include_router(sources_router)
 app.include_router(analytics_router)
 app.include_router(access_router)
+app.include_router(clinic_planner_router)
 app.include_router(utilization_router)
 app.include_router(prioritize_router)
 app.include_router(validate_router)

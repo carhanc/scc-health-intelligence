@@ -242,6 +242,26 @@ E2SFCA catchment accessibility per population origin, mode, and category. Fields
 
 Mobile-clinic siting sensitivity sweep varying k_sites/distance_threshold/equity constraint, including one real `INFEASIBLE` result. See `docs/methods/optimization.md`.
 
+## Mobile-clinic planner tables (DEC-093)
+
+Written by `run_clinic_planner_pipeline.py`. All are modeled planning scenarios, never forecasts. Tract IDs are 11-character strings with leading zeros preserved.
+
+### `analytics.clinic_planner_runs` — 360 rows (9 lenses x 10 clinic counts x 4 distances)
+
+One solved cell per row. `run_id` (`<lens>__k<N>__mi<miles>`), `lens_id`, `k_sites`, `distance_miles` (straight-line), `status` (OPTIMAL or FEASIBLE), `objective_value` (need-weighted residents reached), `total_population`, `total_high_need_population`, `population_reached`, `high_need_population_reached` (residents, ACS 2020-2024 B01003), `high_need_tracts_total`, `high_need_tracts_reached`, comparison fields measured on the same high-need set (`random_mean_high_need_reached`, `random_p90_high_need_reached`, `share_of_random_draws_beaten` from 1,000 seeded draws, `busiest_stops_high_need_reached`, `population_first_high_need_reached`, `population_first_population_reached`), `selected_site_ids`.
+
+### `analytics.clinic_planner_sites` — one row per chosen stop per run
+
+`run_id`, `site_id`, `visit_order` (1 = adds the most high-need residents first), `unique_population_reached` and `unique_high_need_population_reached` (residents only this stop reaches among the chosen set).
+
+### `analytics.clinic_planner_tract_status` — 360 x 408 rows
+
+`run_id`, `tract_geoid_2020`, `within_reach` (center point within the distance of a chosen stop), `nearest_site_id`, `nearest_site_miles` (straight-line, unrounded).
+
+### `analytics.clinic_planner_lenses`, `clinic_planner_lens_tracts`, `clinic_planner_candidates`, `clinic_planner_config`
+
+Lenses (`health_burden` domain plus the 8 named priority scenarios) with how many tracts have a score; each tract's need score (0 to 100, higher means greater need), rank and high-need flag per lens; the candidate stops (VTA GTFS, the 50 busiest by weekday trips plus any tied with the 50th, 52 in the 2026-10 data) with name, coordinates and weekday trips; and the settings that shaped the run (version, build time, distance method, random draws and seed, grids).
+
 ## Phase 7 tables (Utilization / Prioritize / Validate — implemented)
 
 ### `analytics.utilization_ed_zip_observed` — 213 rows

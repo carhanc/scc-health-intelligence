@@ -2,6 +2,12 @@
 
 **Last updated:** 2026-10-20 (Design v2 — branch `design/v2-redesign`, cut from `ux/product-wide-flow-simplification`; not pushed, not merged to `main`, production untouched)
 
+## Latest work: Evaluate mobile clinics (branch `feature/clinic-planner`)
+
+A precomputed mobile-clinic planner (DEC-093, RISK-040). Pipeline: `run_clinic_planner_pipeline` (new last analytics step in `make data`, ~30 s) writes seven `analytics.clinic_planner_*` tables; audit suite `clinic_planner_audits.py`. API: `/api/v1/clinic-planner/options` and `/plan`. Web: `/clinics` under Getting to care, a button in the map home panel, a link from the Access Lab scenarios tab. Also fixed an arbitrary tie in the candidate-stop pool (five stops tie at rank 48 to 52) so the existing scenarios and the planner agree.
+
+**Going live:** merging is enough. Until the Google Cloud server has the planner code and tables, the page uses the bundled copy of release `prod-20261021T054317Z` (DEC-094) and says so. No new data release was published for this. Open issue: the scheduled data refresh failed on 2026-11-01 and 2026-12-02 (HCAI downloads returned an error page), so the newest release is from 2026-10-21.
+
 ## Most recent work: Design v2 (branch `design/v2-redesign`)
 
 A full visual and navigation redesign. Research and decisions: `docs/design/v2/design-brief.md`; decision

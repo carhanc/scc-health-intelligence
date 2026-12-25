@@ -13,6 +13,7 @@ import duckdb
 
 from scc_health_pipeline.audits.access_metrics_audits import run_access_metrics_audits
 from scc_health_pipeline.audits.analytics_audits import run_analytics_audits
+from scc_health_pipeline.audits.clinic_planner_audits import run_clinic_planner_audits
 from scc_health_pipeline.audits.core_sources_audits import run_core_sources_audits
 from scc_health_pipeline.audits.geography_audits import AuditReport, run_geography_audits
 from scc_health_pipeline.audits.network_graph_audits import run_network_graph_audits
@@ -59,6 +60,10 @@ def main() -> int:
     utilization_report = run_utilization_audits(WAREHOUSE_PATH)
     utilization_report.print_summary()
 
+    print("\nRunning clinic planner audits...")
+    clinic_planner_report = run_clinic_planner_audits(WAREHOUSE_PATH)
+    clinic_planner_report.print_summary()
+
     all_passed = (
         geography_report.passed
         and core_report.passed
@@ -68,6 +73,7 @@ def main() -> int:
         and network_graph_report.passed
         and access_metrics_report.passed
         and utilization_report.passed
+        and clinic_planner_report.passed
     )
 
     if WAREHOUSE_PATH.exists():
@@ -82,6 +88,7 @@ def main() -> int:
                 "network_graph": network_graph_report,
                 "access_metrics": access_metrics_report,
                 "utilization": utilization_report,
+                "clinic_planner": clinic_planner_report,
             },
         )
 

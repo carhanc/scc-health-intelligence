@@ -95,6 +95,14 @@ export function BrowsePanel({
         </ul>
       </details>
 
+      <Link
+        href="/clinics"
+        className="mt-3 flex items-center justify-between gap-3 rounded-[var(--radius-md)] bg-[var(--color-interactive)] px-4 py-3 text-sm font-semibold text-white hover:opacity-90"
+      >
+        Evaluate mobile clinics
+        <span aria-hidden="true">&rarr;</span>
+      </Link>
+
       <div className="mt-5">
         <PlaceSearch onSelect={onSelect} autoFocus={autoFocusSearch} />
       </div>
@@ -137,7 +145,6 @@ export function BrowsePanel({
           </Link>
         </div>
       </section>
-
 
       <div className="mt-8">
         <TrustSignal />

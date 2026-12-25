@@ -35,9 +35,10 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "care",
     label: "Getting to care",
     href: "/access-lab",
-    description: "How people reach care, and how emergency care is used.",
+    description: "How people reach care, where mobile clinics could help, and how emergency care is used.",
     routes: [
       { href: "/access-lab", label: "Travel to care" },
+      { href: "/clinics", label: "Evaluate mobile clinics" },
       { href: "/utilization", label: "Emergency visits" },
     ],
   },
